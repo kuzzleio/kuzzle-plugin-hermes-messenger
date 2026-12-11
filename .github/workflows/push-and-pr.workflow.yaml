@@ -7,6 +7,7 @@ on:
       - beta
       - "[0-9]+-beta"
       - "[0-9]+-dev"
+      - "[0-9]+-stable"
   pull_request:
 
 jobs:
@@ -58,7 +59,7 @@ jobs:
   release:
     name: Release process
     needs: unit-tests
-    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/2-beta' || github.ref == 'refs/heads/2-dev') }}
+    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/2-beta' || github.ref == 'refs/heads/2-dev' || github.ref == 'refs/heads/2-stable') }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -100,7 +101,7 @@ jobs:
   documentation_deploy:
     needs: [release]
     name: Documentation - Deploy
-    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/2-dev') }}
+    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/2-dev' || github.ref == 'refs/heads/2-stable') }}
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -112,5 +113,5 @@ jobs:
           repo: documentation
           github_token: ${{ secrets.ACCESS_TOKEN_CI }}
           workflow_file_name: child_repo.workflow.yml
-          ref: ${{ github.ref_name == 'master' && 'master' || 'develop' }}
+          ref: ${{ (github.ref_name == 'master' || github.ref_name == '2-stable') && 'master' || 'develop' }}
           client_payload: '{"repo_name":"kuzzle-plugin-hermes-messenger","branch":"${{ github.ref_name }}","version":"2"}'
