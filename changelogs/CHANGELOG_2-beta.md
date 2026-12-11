@@ -1,3 +1,9 @@
+## [2.0.0-beta.2](https://github.com/kuzzleio/kuzzle-plugin-hermes-messenger/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2026-12-11)
+
+### Features
+
+* **smtp:** expose the SMTP reply of a failed send and make timeouts configurable ([4ecb0f7](https://github.com/kuzzleio/kuzzle-plugin-hermes-messenger/commit/4ecb0f7dd884cc08d11014071cfeaa4174d42d2e))
+
 ## [2.0.0-beta.1](https://github.com/kuzzleio/kuzzle-plugin-hermes-messenger/compare/v1.3.0...v2.0.0-beta.1) (2026-10-29)
 
 ### ⚠ BREAKING CHANGES
